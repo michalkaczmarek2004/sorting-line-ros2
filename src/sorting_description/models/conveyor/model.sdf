@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Belt: 2.3 m x 0.4 m, top surface at z = 0.5 m when the model is placed at z = 0.45 -->
+  <model name="conveyor">
+    <static>true</static>
+    <link name="base_link">
+      <collision name="belt_collision">
+        <geometry><box><size>2.3 0.4 0.1</size></box></geometry>
+        <surface>
+          <friction>
+            <ode><mu>1.0</mu><mu2>1.0</mu2><fdir1>0 1 0</fdir1></ode>
+          </friction>
+        </surface>
+      </collision>
+      <visual name="belt_visual">
+        <geometry><box><size>2.3 0.4 0.1</size></box></geometry>
+        <material>
+          <ambient>0.15 0.15 0.17 1</ambient>
+          <diffuse>0.15 0.15 0.17 1</diffuse>
+          <specular>0.1 0.1 0.1 1</specular>
+        </material>
+      </visual>
+      <visual name="roller_in">
+        <pose>-1.15 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.05</radius><length>0.42</length></cylinder></geometry>
+        <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material>
+      </visual>
+      <visual name="roller_out">
+        <pose>1.15 0 0 1.5708 0 0</pose>
+        <geometry><cylinder><radius>0.05</radius><length>0.42</length></cylinder></geometry>
+        <material><ambient>0.5 0.5 0.5 1</ambient><diffuse>0.5 0.5 0.5 1</diffuse></material>
+      </visual>
+    </link>
+    <!-- Belt drive. Velocity [m/s] on /model/conveyor/link/base_link/track_cmd_vel (gz.msgs.Double) -->
+    <plugin filename="gz-sim-track-controller-system" name="gz::sim::systems::TrackController">
+      <link>base_link</link>
+      <odometry_publish_frequency>1</odometry_publish_frequency>
+    </plugin>
+  </model>
+</sdf>

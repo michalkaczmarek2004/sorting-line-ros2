@@ -1,0 +1,46 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Origin on the floor under the belt centre line. Sensors look straight down. -->
+  <model name="quality_gate">
+    <static>true</static>
+    <link name="frame">
+      <collision name="post_left"><pose>0 0.32 0.55 0 0 0</pose><geometry><box><size>0.05 0.05 1.1</size></box></geometry></collision>
+      <visual name="post_left"><pose>0 0.32 0.55 0 0 0</pose><geometry><box><size>0.05 0.05 1.1</size></box></geometry>
+        <material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material></visual>
+      <collision name="post_right"><pose>0 -0.32 0.55 0 0 0</pose><geometry><box><size>0.05 0.05 1.1</size></box></geometry></collision>
+      <visual name="post_right"><pose>0 -0.32 0.55 0 0 0</pose><geometry><box><size>0.05 0.05 1.1</size></box></geometry>
+        <material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material></visual>
+      <collision name="beam"><pose>0 0 1.1 0 0 0</pose><geometry><box><size>0.06 0.69 0.06</size></box></geometry></collision>
+      <visual name="beam"><pose>0 0 1.1 0 0 0</pose><geometry><box><size>0.06 0.69 0.06</size></box></geometry>
+        <material><ambient>0.1 0.3 0.8 1</ambient><diffuse>0.1 0.3 0.8 1</diffuse></material></visual>
+      <visual name="camera_body"><pose>0 0 1.03 0 0 0</pose><geometry><box><size>0.06 0.06 0.06</size></box></geometry>
+        <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material></visual>
+      <!-- gate light so the camera image does not depend on the sun direction -->
+    </link>
+    <link name="sensors">
+      <pose>0 0 1.0 0 1.5707963 0</pose>
+      <!-- RGB camera for colour inspection -> /gate/image -->
+      <sensor name="gate_camera" type="camera">
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <topic>gate/image</topic>
+        <camera>
+          <horizontal_fov>0.6</horizontal_fov>
+          <image><width>320</width><height>240</height><format>R8G8B8</format></image>
+          <clip><near>0.05</near><far>3</far></clip>
+        </camera>
+      </sensor>
+      <!-- presence sensor: reports models whose origin is inside a narrow frustum -> /gate/logical -->
+      <sensor name="gate_presence" type="logical_camera">
+        <always_on>true</always_on>
+        <update_rate>20</update_rate>
+        <topic>gate/logical</topic>
+        <logical_camera>
+          <near>0.3</near><far>0.6</far>
+          <horizontal_fov>0.25</horizontal_fov><aspect_ratio>1.0</aspect_ratio>
+        </logical_camera>
+      </sensor>
+    </link>
+    <joint name="sensors_fixed" type="fixed"><parent>frame</parent><child>sensors</child></joint>
+  </model>
+</sdf>

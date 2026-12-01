@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Visual only. The software limit lives in robot_executor (allowed target boxes). -->
+  <model name="safety_zone">
+    <static>true</static>
+    <link name="link">
+      <visual name="floor_mark">
+        <pose>0 0 0.001 0 0 0</pose>
+        <geometry><box><size>1.5 1.1 0.002</size></box></geometry>
+        <transparency>0.6</transparency>
+        <material><ambient>1.0 0.85 0.0 1</ambient><diffuse>1.0 0.85 0.0 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

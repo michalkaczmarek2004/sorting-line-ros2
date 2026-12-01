@@ -1,0 +1,2 @@
+# Gate check: 10 products of known quality.
+products: [OK, NOK, OK, NOK, NOK, OK, OK, NOK, OK, NOK]

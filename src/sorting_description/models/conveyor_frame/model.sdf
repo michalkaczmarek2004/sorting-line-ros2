@@ -1,0 +1,54 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Placed at the same pose as the belt centre (x=-0.5, y=0) on the floor (z=0). -->
+  <model name="conveyor_frame">
+    <static>true</static>
+    <link name="link">
+      <!-- side guides (keep products on the belt) -->
+      <collision name="guide_left">
+        <pose>0 0.215 0.515 0 0 0</pose>
+        <geometry><box><size>2.3 0.02 0.03</size></box></geometry>
+      </collision>
+      <visual name="guide_left">
+        <pose>0 0.215 0.515 0 0 0</pose>
+        <geometry><box><size>2.3 0.02 0.03</size></box></geometry>
+        <material><ambient>0.7 0.7 0.72 1</ambient><diffuse>0.7 0.7 0.72 1</diffuse></material>
+      </visual>
+      <collision name="guide_right">
+        <pose>0 -0.215 0.515 0 0 0</pose>
+        <geometry><box><size>2.3 0.02 0.03</size></box></geometry>
+      </collision>
+      <visual name="guide_right">
+        <pose>0 -0.215 0.515 0 0 0</pose>
+        <geometry><box><size>2.3 0.02 0.03</size></box></geometry>
+        <material><ambient>0.7 0.7 0.72 1</ambient><diffuse>0.7 0.7 0.72 1</diffuse></material>
+      </visual>
+      <!-- end stop: a product that is not picked can never fall off the belt -->
+      <collision name="end_stop">
+        <pose>1.17 0 0.54 0 0 0</pose>
+        <geometry><box><size>0.03 0.45 0.08</size></box></geometry>
+      </collision>
+      <visual name="end_stop">
+        <pose>1.17 0 0.54 0 0 0</pose>
+        <geometry><box><size>0.03 0.45 0.08</size></box></geometry>
+        <material><ambient>0.9 0.5 0.0 1</ambient><diffuse>0.9 0.5 0.0 1</diffuse></material>
+      </visual>
+      <!-- legs -->
+      <visual name="leg_1"><pose>-1.0 0.17 0.2 0 0 0</pose><geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <visual name="leg_2"><pose>-1.0 -0.17 0.2 0 0 0</pose><geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <visual name="leg_3"><pose>1.0 0.17 0.2 0 0 0</pose><geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <visual name="leg_4"><pose>1.0 -0.17 0.2 0 0 0</pose><geometry><box><size>0.05 0.05 0.4</size></box></geometry>
+        <material><ambient>0.3 0.3 0.3 1</ambient><diffuse>0.3 0.3 0.3 1</diffuse></material></visual>
+      <collision name="legs"><pose>0 0 0.2 0 0 0</pose><geometry><box><size>2.05 0.39 0.4</size></box></geometry></collision>
+      <!-- yellow pick-zone marking (world x = 0.3), visual only -->
+      <visual name="pick_zone_mark">
+        <pose>0.8 0 0.5015 0 0 0</pose>
+        <geometry><box><size>0.12 0.38 0.002</size></box></geometry>
+        <material><ambient>0.9 0.8 0.0 1</ambient><diffuse>0.9 0.8 0.0 1</diffuse></material>
+      </visual>
+    </link>
+  </model>
+</sdf>

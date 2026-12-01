@@ -1,0 +1,72 @@
+# ros_gz_bridge configuration for the sorting line world.
+# GZ_TO_ROS = sensor data, ROS_TO_GZ = commands.
+- ros_topic_name: /clock
+  gz_topic_name: /clock
+  ros_type_name: rosgraph_msgs/msg/Clock
+  gz_type_name: gz.msgs.Clock
+  direction: GZ_TO_ROS
+
+# Conveyor belt velocity [m/s] (written by conveyor_driver)
+- ros_topic_name: /conveyor/belt_velocity
+  gz_topic_name: /model/conveyor/link/base_link/track_cmd_vel
+  ros_type_name: std_msgs/msg/Float64
+  gz_type_name: gz.msgs.Double
+  direction: ROS_TO_GZ
+
+# Quality gate
+- ros_topic_name: /gate/image
+  gz_topic_name: /gate/image
+  ros_type_name: sensor_msgs/msg/Image
+  gz_type_name: gz.msgs.Image
+  direction: GZ_TO_ROS
+- ros_topic_name: /gate/logical
+  gz_topic_name: /gate/logical
+  ros_type_name: ros_gz_interfaces/msg/LogicalCameraImage
+  gz_type_name: gz.msgs.LogicalCameraImage
+  direction: GZ_TO_ROS
+
+# Pick zone presence sensor
+- ros_topic_name: /pick_zone/logical
+  gz_topic_name: /pick_zone/logical
+  ros_type_name: ros_gz_interfaces/msg/LogicalCameraImage
+  gz_type_name: gz.msgs.LogicalCameraImage
+  direction: GZ_TO_ROS
+
+# Bin content sensors
+- ros_topic_name: /bin_ok/logical
+  gz_topic_name: /bin_ok/logical
+  ros_type_name: ros_gz_interfaces/msg/LogicalCameraImage
+  gz_type_name: gz.msgs.LogicalCameraImage
+  direction: GZ_TO_ROS
+- ros_topic_name: /bin_nok/logical
+  gz_topic_name: /bin_nok/logical
+  ros_type_name: ros_gz_interfaces/msg/LogicalCameraImage
+  gz_type_name: gz.msgs.LogicalCameraImage
+  direction: GZ_TO_ROS
+
+# Vacuum gripper (SortingVacuumGripper plugin on the robot)
+- ros_topic_name: /gripper/command
+  gz_topic_name: /gripper/command
+  ros_type_name: std_msgs/msg/Bool
+  gz_type_name: gz.msgs.Boolean
+  direction: ROS_TO_GZ
+- ros_topic_name: /gripper/state
+  gz_topic_name: /gripper/state
+  ros_type_name: std_msgs/msg/Bool
+  gz_type_name: gz.msgs.Boolean
+  direction: GZ_TO_ROS
+- ros_topic_name: /gripper/attached
+  gz_topic_name: /gripper/attached
+  ros_type_name: std_msgs/msg/String
+  gz_type_name: gz.msgs.StringMsg
+  direction: GZ_TO_ROS
+
+# Spawning / removing products
+- service_name: /world/production_line/create
+  ros_type_name: ros_gz_interfaces/srv/SpawnEntity
+  gz_req_type_name: gz.msgs.EntityFactory
+  gz_rep_type_name: gz.msgs.Boolean
+- service_name: /world/production_line/remove
+  ros_type_name: ros_gz_interfaces/srv/DeleteEntity
+  gz_req_type_name: gz.msgs.Entity
+  gz_rep_type_name: gz.msgs.Boolean

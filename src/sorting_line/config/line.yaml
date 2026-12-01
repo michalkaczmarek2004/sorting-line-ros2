@@ -1,0 +1,58 @@
+# Parameters for the full Gazebo simulation (sim.launch.py).
+line_manager:
+  ros__parameters:
+    require_gate_trigger: true
+    require_pick_zone: true
+    unknown_policy: NOK
+    inspect_timeout: 10.0
+    transfer_timeout: 30.0
+    robot_timeout: 120.0
+    arrival_timeout: 40.0
+    command_republish_period: 1.0
+
+conveyor_driver:
+  ros__parameters:
+    speed: 0.15
+
+gate_presence:
+  ros__parameters:
+    input_topic: /gate/logical
+    output_topic: /gate/product_detected
+    occupied_topic: /gate/occupied
+    trigger_x: -0.8
+    lead: 0.01
+
+pick_zone_presence:
+  ros__parameters:
+    input_topic: /pick_zone/logical
+    output_topic: /pick_zone/product_detected
+    occupied_topic: /pick_zone/occupied
+    trigger_x: 0.3
+    lead: 0.01
+
+gate_detector:
+  ros__parameters:
+    settle_time: 0.8
+    frames: 3
+    roi_fraction: 0.4
+    min_object_ratio: 0.05
+    min_color_ratio: 0.7
+
+product_spawner:
+  ros__parameters:
+    spawn_x: -1.5
+    spawn_y: 0.0
+    spawn_z: 0.535
+    jitter_y: 0.02
+    start_delay: 3.0
+    spawn_delay: 1.0
+
+robot_executor:
+  ros__parameters:
+    robot_base: [0.3, -0.5]
+    pick_center: [0.3, 0.0]
+    bin_ok: [0.75, -0.85]
+    bin_nok: [-0.15, -0.85]
+    bin_slot_pitch: 0.08
+    velocity_scaling: 0.5
+    acceleration_scaling: 0.5

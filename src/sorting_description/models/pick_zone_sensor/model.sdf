@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <!-- Origin on the floor under the pick point; the sensor hangs at z = 1.5 m. -->
+  <model name="pick_zone_sensor">
+    <static>true</static>
+    <link name="sensor_link">
+      <pose>0 0 1.5 0 1.5707963 0</pose>
+      <visual name="body">
+        <geometry><box><size>0.04 0.04 0.04</size></box></geometry>
+        <material><ambient>0.05 0.05 0.05 1</ambient><diffuse>0.05 0.05 0.05 1</diffuse></material>
+      </visual>
+      <sensor name="pick_zone_presence" type="logical_camera">
+        <always_on>true</always_on>
+        <update_rate>20</update_rate>
+        <topic>pick_zone/logical</topic>
+        <logical_camera>
+          <near>0.5</near><far>1.2</far>
+          <horizontal_fov>0.15</horizontal_fov><aspect_ratio>1.0</aspect_ratio>
+        </logical_camera>
+      </sensor>
+    </link>
+  </model>
+</sdf>
